@@ -1,0 +1,16 @@
+# Data is downloaded / created by the scripts
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Personal notes (not for GitHub)
+OGRENME_REHBERI.md
