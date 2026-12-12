@@ -1,7 +1,4 @@
 -- Q3: Where are the customers, and how long does delivery take in each state?
--- Concepts: subqueries, date arithmetic with julianday(), HAVING
--- The share is calculated against ALL delivered orders (scalar subquery),
--- so it stays correct even though HAVING hides the very small states.
 
 SELECT
     c.customer_state                                   AS state,
@@ -18,7 +15,6 @@ SELECT
 FROM orders AS o
 JOIN customers AS c ON c.customer_id = o.customer_id
 JOIN (
-    -- revenue per order
     SELECT order_id, SUM(price) AS order_revenue
     FROM order_items
     GROUP BY order_id

@@ -1,5 +1,4 @@
 -- Q6: How do customers pay?
--- Concepts: GROUP BY, window function for percentage of total
 
 SELECT
     payment_type,

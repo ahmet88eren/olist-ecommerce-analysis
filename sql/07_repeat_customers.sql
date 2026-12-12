@@ -1,10 +1,8 @@
 -- Q7: How many customers come back and buy again?
--- Note: customer_id is created per order; customer_unique_id identifies the real person.
--- Concepts: two-level aggregation with a CTE, CASE WHEN
 
 WITH orders_per_customer AS (
     SELECT
-        c.customer_unique_id,
+        c.customer_unique_id,  -- customer_id is new for every order
         COUNT(DISTINCT o.order_id) AS order_count
     FROM orders AS o
     JOIN customers AS c ON c.customer_id = o.customer_id

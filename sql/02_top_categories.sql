@@ -1,5 +1,4 @@
 -- Q2: Which product categories bring the most revenue, and are their customers happy?
--- Concepts: multi-table JOIN, LEFT JOIN, aggregate functions, ORDER BY + LIMIT
 
 SELECT
     p.product_category_name_english       AS category,

@@ -1,9 +1,4 @@
-"""
-Step 1: Download the raw Olist CSV files into data/raw/.
-
-Source: Olist's public dataset repository
-https://github.com/olist/work-at-olist-data
-"""
+"""Download the raw Olist CSV files into data/raw/."""
 
 import sys
 from pathlib import Path
@@ -35,21 +30,19 @@ def main():
             continue
 
         print(f"Downloading {file_name} ...")
-        # Download to a temporary name first, so a failed download
-        # never leaves a half-written file that looks complete.
         temp = target.with_suffix(".part")
         try:
             urlretrieve(BASE_URL + file_name, temp)
         except Exception as error:
             temp.unlink(missing_ok=True)
             print(f"\nDownload failed: {error}")
-            print("You can also download the CSV files manually from")
+            print("Download the files manually from")
             print("https://github.com/olist/work-at-olist-data/tree/master/datasets")
-            print(f"and put them into: {RAW_DIR}")
+            print(f"and put them into {RAW_DIR}")
             sys.exit(1)
         temp.rename(target)
 
-    print("Done. Files are in", RAW_DIR)
+    print("Done:", RAW_DIR)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,4 @@
 -- Q4: Does a longer delivery time lead to worse reviews?
--- Concepts: CASE WHEN (bucketing), CTE, conditional aggregation
 
 WITH delivered AS (
     SELECT

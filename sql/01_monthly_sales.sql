@@ -1,7 +1,4 @@
 -- Q1: How did sales develop month by month?
--- Concepts: CTE (WITH), JOIN, GROUP BY, window function (LAG)
--- Revenue = sum of item prices (shipping excluded), delivered orders only.
--- Period: 2017-01 to 2018-08 (the months with complete data).
 
 WITH monthly AS (
     SELECT

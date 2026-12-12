@@ -1,15 +1,10 @@
-"""
-Step 3: Run every SQL query in sql/, save the results as CSV tables
-and draw a chart for the most important ones.
-
-Outputs: outputs/tables/*.csv and outputs/charts/*.png
-"""
+"""Run the SQL queries in sql/, save the results and draw the charts."""
 
 import sqlite3
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # draw charts to files, no window needed
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -24,7 +19,6 @@ ALERT_COLOR = "#D9534F"
 
 
 def run_query(conn, file_name):
-    """Read a .sql file, run it and return the result as a DataFrame."""
     query = (SQL_DIR / file_name).read_text(encoding="utf-8")
     return pd.read_sql(query, conn)
 
@@ -49,7 +43,6 @@ def chart_monthly_sales(df):
     style_axes(ax, "Monthly revenue (delivered orders)", ylabel="Revenue (thousand BRL)")
     ax.tick_params(axis="x", rotation=45)
 
-    # Highlight the Black Friday peak.
     peak = df.loc[df["revenue"].idxmax()]
     ax.annotate("Black Friday\n(Nov 2017)",
                 xy=(peak["month"], peak["revenue"] / 1000),
@@ -79,7 +72,6 @@ def chart_states(df):
     ax2.set_ylabel("Average delivery days")
     ax2.spines[["top"]].set_visible(False)
 
-    # One legend for both axes, placed above the plot so it does not hide data.
     handles = ax1.get_legend_handles_labels()[0] + ax2.get_legend_handles_labels()[0]
     ax1.legend(handles=handles, loc="lower right", bbox_to_anchor=(1, 1.0),
                ncol=2, frameon=False)
@@ -87,7 +79,7 @@ def chart_states(df):
 
 
 def chart_delivery_vs_review(df):
-    labels = df["delivery_bucket"].str[3:]  # remove the "1) " ordering prefix
+    labels = df["delivery_bucket"].str[3:]  # drop the "1) " sort prefix
     colors = [ALERT_COLOR if v < 4 else MAIN_COLOR for v in df["avg_review_score"]]
 
     fig, ax = plt.subplots(figsize=(9, 5))

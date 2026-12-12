@@ -1,9 +1,7 @@
 -- Q5: What happens to customer satisfaction when an order arrives later than promised?
--- Concepts: comparing two columns, CASE WHEN, conditional aggregation
 
 SELECT
     CASE
-        -- compare calendar days only (the estimated date has no time of day)
         WHEN date(o.order_delivered_customer_date) > date(o.order_estimated_delivery_date)
         THEN 'Late'
         ELSE 'On time'

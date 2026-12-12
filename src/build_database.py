@@ -1,8 +1,4 @@
-"""
-Step 2: Clean the raw CSV files with pandas and load them into a SQLite database.
-
-Output: data/olist.db
-"""
+"""Clean the raw CSV files and load them into data/olist.db."""
 
 import sqlite3
 from pathlib import Path
@@ -15,12 +11,11 @@ DB_PATH = PROJECT_DIR / "data" / "olist.db"
 
 
 def read_csv(file_name):
-    """Read one raw CSV file. 'utf-8-sig' also removes a hidden BOM character if present."""
+    # utf-8-sig strips the BOM in the translation file
     return pd.read_csv(RAW_DIR / file_name, encoding="utf-8-sig")
 
 
 def clean_orders(orders):
-    """Convert text dates to real datetime values."""
     date_columns = [
         "order_purchase_timestamp",
         "order_approved_at",
@@ -34,15 +29,12 @@ def clean_orders(orders):
 
 
 def clean_products(products, translation):
-    """Fix misspelled column names and add English category names."""
     products = products.rename(columns={
         "product_name_lenght": "product_name_length",
         "product_description_lenght": "product_description_length",
     })
 
     products = products.merge(translation, on="product_category_name", how="left")
-
-    # A few categories have no English translation: fall back to the Portuguese name.
     products["product_category_name_english"] = (
         products["product_category_name_english"]
         .fillna(products["product_category_name"])
@@ -52,7 +44,7 @@ def clean_products(products, translation):
 
 
 def clean_reviews(reviews):
-    """Keep only one review per order (the most recent one)."""
+    # some orders have more than one review, keep the latest
     reviews["review_creation_date"] = pd.to_datetime(reviews["review_creation_date"])
     reviews = reviews.sort_values("review_creation_date")
     reviews = reviews.drop_duplicates(subset="order_id", keep="last")
@@ -82,7 +74,6 @@ def main():
         "products": products,
     }
 
-    # Start from an empty database every time so the script can be re-run safely.
     if DB_PATH.exists():
         DB_PATH.unlink()
 
@@ -92,7 +83,6 @@ def main():
             df.to_sql(name, conn, index=False)
             print(f"  {name:<12} {len(df):>7,} rows")
 
-        # Indexes make the JOINs in the analysis queries much faster.
         conn.executescript("""
             CREATE INDEX idx_orders_order      ON orders(order_id);
             CREATE INDEX idx_orders_customer   ON orders(customer_id);
